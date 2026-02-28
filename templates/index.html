@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>☀️ Hava Durumu Paneli</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Hava Durumu Paneli</h1>
+
+        <form action="/add" method="POST">
+            <input type="text" name="city_name" placeholder="Şehir adı girin (örn: Istanbul)" required>
+            <button type="submit">Veriyi Kaydet</button>
+        </form>
+
+        <h2>Geçmiş Kayıtlar</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Şehir</th>
+                    <th>Tarih</th>
+                    <th>Sıcaklık</th>
+                    <th>Açıklama</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in weather_logs %}
+                <tr>
+                    <td>{{ log.sehir }}</td>
+                    <td>{{ log.tarih.strftime('%d.%m.%Y') }}</td>
+                    <td>{{ log.sicaklik }} °C</td>
+                    <td>{{ log.aciklama }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
